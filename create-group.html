@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Group - CampusConnect | Greenland University</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        .create-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem;
+            padding-top: 100px;
+        }
+        
+        .create-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .create-card h2 {
+            color: #2d1b69;
+            margin-bottom: 0.5rem;
+        }
+        
+        .create-card .subtitle {
+            color: #6b4fa0;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1a1a2e;
+            font-weight: 500;
+        }
+        
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background: white;
+        }
+        
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a2c8a;
+            box-shadow: 0 0 0 4px rgba(74, 44, 138, 0.1);
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #2d1b69, #4a2c8a);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 27, 105, 0.3);
+        }
+        
+        .btn-submit.gold {
+            background: #c9a84c;
+            color: #2d1b69;
+        }
+        
+        .btn-submit.gold:hover {
+            background: #dbb95c;
+        }
+        
+        .message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .message.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .message.error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .logout-btn {
+            background: #8b1a1a;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .logout-btn:hover {
+            background: #a02020;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">🏛️ GU</span>
+                <span style="color: #c9a84c; font-weight: bold; font-size: 1.3rem;">CampusConnect</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="groups.html">Find Groups</a></li>
+                <li><a href="my groups.html">My Groups</a></li>
+                <li><a href="resources.html">📚 Resources</a></li>
+                <li><a href="create-group.html" class="active">Create Group</a></li>
+                <li><button onclick="logout()" class="logout-btn">Logout</button></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="create-container">
+        <div class="create-card">
+            <div style="background:#2d1b69;color:white;padding:0.2rem 1.5rem;border-radius:20px;display:inline-block;font-size:0.9rem;margin-bottom:0.5rem;">
+                🏛️ Greenland University
+            </div>
+            <h2>➕ Create New Group</h2>
+            <p class="subtitle">Start a new study group for any course unit</p>
+            
+            <form id="createGroupForm" onsubmit="handleCreateGroup(event)">
+                <!-- School Dropdown -->
+                <div class="form-group">
+                    <label for="schoolSelect">Select School</label>
+                    <select id="schoolSelect" onchange="loadCourses()" required>
+                        <option value="">Loading schools...</option>
+                    </select>
+                </div>
+                
+                <!-- Course Dropdown -->
+                <div class="form-group">
+                    <label for="courseSelect">Select Course</label>
+                    <select id="courseSelect" onchange="loadUnits()" required>
+                        <option value="">Select a school first</option>
+                    </select>
+                </div>
+                
+                <!-- Unit Dropdown -->
+                <div class="form-group">
+                    <label for="unitSelect">Select Unit</label>
+                    <select id="unitSelect" required>
+                        <option value="">Select a course first</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="groupName">Group Name</label>
+                    <input type="text" id="groupName" placeholder="e.g., Cybersecurity Study Group" required />
+                </div>
+                
+                <button type="submit" class="btn-submit gold">🚀 Create Group</button>
+            </form>
+            
+            <div id="message" style="margin-top: 1rem;"></div>
+            
+            <p style="text-align: center; color: #999; font-size: 0.85rem; margin-top: 1.5rem;">
+                ⚡ Groups have a maximum of 6 members
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // NAVIGATION FUNCTIONS
+        // ============================================
+        
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        function updateNav() {
+            const token = localStorage.getItem('token');
+            const navLinks = document.getElementById('navLinks');
+            if (token) {
+                navLinks.innerHTML = `
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="groups.html">Find Groups</a></li>
+                    <li><a href="my groups.html">My Groups</a></li>
+                    <li><a href="resources.html">📚 Resources</a></li>
+                    <li><a href="create-group.html" class="active">Create Group</a></li>
+                    <li><button onclick="logout()" class="logout-btn">Logout</button></li>
+                `;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        // ============================================
+        // LOAD SCHOOLS, COURSES, UNITS
+        // ============================================
+
+        let allSchools = [];
+
+        async function loadSchools() {
+            try {
+                const response = await fetch('http://localhost:3000/api/schools');
+                const data = await response.json();
+                allSchools = data.schools;
+                
+                const select = document.getElementById('schoolSelect');
+                select.innerHTML = '<option value="">Select a School</option>';
+                
+                allSchools.forEach(school => {
+                    select.innerHTML += `<option value="${school.id}">${school.name}</option>`;
+                });
+            } catch (error) {
+                console.error('Error loading schools:', error);
+                document.getElementById('schoolSelect').innerHTML = '<option value="">Error loading schools</option>';
+            }
+        }
+
+        async function loadCourses() {
+            const schoolId = document.getElementById('schoolSelect').value;
+            const courseSelect = document.getElementById('courseSelect');
+            const unitSelect = document.getElementById('unitSelect');
+            
+            unitSelect.innerHTML = '<option value="">Select a course first</option>';
+            
+            if (!schoolId) {
+                courseSelect.innerHTML = '<option value="">Select a school first</option>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://localhost:3000/api/schools/${schoolId}/courses`);
+                const data = await response.json();
+                
+                courseSelect.innerHTML = '<option value="">Select a Course</option>';
+                
+                data.courses.forEach(course => {
+                    courseSelect.innerHTML += `<option value="${course.id}">${course.name}</option>`;
+                });
+            } catch (error) {
+                console.error('Error loading courses:', error);
+                courseSelect.innerHTML = '<option value="">Error loading courses</option>';
+            }
+        }
+
+        async function loadUnits() {
+            const courseId = document.getElementById('courseSelect').value;
+            const unitSelect = document.getElementById('unitSelect');
+            
+            if (!courseId) {
+                unitSelect.innerHTML = '<option value="">Select a course first</option>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://localhost:3000/api/courses/${courseId}/units`);
+                const data = await response.json();
+                
+                unitSelect.innerHTML = '<option value="">Select a Unit</option>';
+                
+                data.units.forEach(unit => {
+                    unitSelect.innerHTML += `<option value="${unit.id}">${unit.name}</option>`;
+                });
+            } catch (error) {
+                console.error('Error loading units:', error);
+                unitSelect.innerHTML = '<option value="">Error loading units</option>';
+            }
+        }
+
+        // ============================================
+        // CREATE GROUP
+        // ============================================
+
+        async function handleCreateGroup(event) {
+            event.preventDefault();
+            
+            const unit_id = document.getElementById('unitSelect').value;
+            const name = document.getElementById('groupName').value;
+            const messageDiv = document.getElementById('message');
+            
+            if (!unit_id || !name) {
+                messageDiv.innerHTML = `<div class="message error">❌ Please select a unit and enter a group name</div>`;
+                return;
+            }
+            
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            messageDiv.innerHTML = `<div class="message" style="color:#6b4fa0;">⏳ Creating group...</div>`;
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/groups', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ unit_id, name })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    messageDiv.innerHTML = `
+                        <div class="message success">✅ Group created successfully! 
+                        <a href="my-groups.html" style="color:#2d1b69;font-weight:bold;">View my groups</a></div>
+                    `;
+                    document.getElementById('createGroupForm').reset();
+                    // Reset dropdowns
+                    loadSchools();
+                } else {
+                    messageDiv.innerHTML = `<div class="message error">❌ ${data.message}</div>`;
+                }
+            } catch (error) {
+                console.error('Error creating group:', error);
+                messageDiv.innerHTML = `<div class="message error">❌ Connection error. Please try again.</div>`;
+            }
+        }
+
+        // ============================================
+        // INITIALIZE
+        // ============================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNav();
+            loadSchools();
+        });
+    </script>
+</body>
+</html>
